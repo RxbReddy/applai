@@ -16,5 +16,7 @@ class ScoreResponse(BaseModel):
     reasoning: str
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+from backend.schemas.scoring import DimensionScore, MatchScore
+
+__all__ = ["ScoreResponse", "DimensionScore", "MatchScore"]
+

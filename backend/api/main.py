@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.config.settings import settings
 from backend.database.engine import init_db
-from backend.api.routes import health, jobs, pipeline, analytics, companies
+from backend.api.routes import health, jobs, pipeline, analytics, companies, scoring
 from backend.utils.logger import logger
 
 
@@ -39,6 +39,8 @@ app.include_router(jobs.router, prefix=settings.API_V1_PREFIX)
 app.include_router(pipeline.router, prefix=settings.API_V1_PREFIX)
 app.include_router(analytics.router, prefix=settings.API_V1_PREFIX)
 app.include_router(companies.router, prefix=settings.API_V1_PREFIX)
+app.include_router(scoring.router, prefix=settings.API_V1_PREFIX)
+
 
 
 if __name__ == "__main__":

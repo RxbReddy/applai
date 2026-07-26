@@ -67,3 +67,6 @@ export interface AnalyticsSummary {
   pipeline_health: string;
   top_technology_trends: { name: string; count: number }[];
 }
+
+export * from './scoring';
+

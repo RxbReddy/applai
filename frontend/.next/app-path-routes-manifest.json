@@ -1,0 +1,11 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/(dashboard)/analytics/page": "/analytics",
+  "/(dashboard)/ats/page": "/ats",
+  "/(dashboard)/companies/page": "/companies",
+  "/(dashboard)/page": "/",
+  "/(dashboard)/resumes/page": "/resumes",
+  "/(dashboard)/jobs/page": "/jobs",
+  "/(dashboard)/queue/page": "/queue",
+  "/(dashboard)/settings/page": "/settings"
+}

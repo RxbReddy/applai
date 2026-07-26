@@ -117,9 +117,9 @@ pytest backend/tests/ -v
 
 ## 🛣 Roadmap
 
-- **Milestone 1 — Foundation (Completed)**: Schema, Abstractions, FastAPI skeleton, Next.js dashboard shell.
-- **Milestone 2 — Job Search & Aggregation**: Real Adzuna job search API integration & deduplication.
-- **Milestone 3 — Company Intelligence**: Gemini 2.0 Flash company research & caching engine.
-- **Milestone 4 — Job Match Scoring**: Multi-dimensional candidate fit scoring engine.
-- **Milestone 5 — ATS Engine & Resume Tailoring**: Truth-preserving ATS audit reports and versioned resume tailoring.
-- **Milestone 6 — Production Polish**: Real-time SSE status updates, PDF exporter, analytics.
+- ✅ **Milestone 1 — Foundation**: Schema, abstractions, FastAPI skeleton, Next.js 15 App Router dashboard shell.
+- ✅ **Milestone 2 — Job Search & Aggregation**: Multi-provider job search (Adzuna stub), fingerprint-based deduplication.
+- ✅ **Milestone 3 — Company Intelligence**: Gemini 2.0 Flash company research & 7-day intelligent caching.
+- ✅ **Milestone 4 — Job Match Scoring Engine**: 5-dimension weighted scoring (skills, experience, culture, salary, location), 24h caching, re-score API, `ScoreCard` UI component with radial gauge.
+- 🔜 **Milestone 5 — ATS Engine & Resume Tailoring**: Truth-preserving ATS audit reports and versioned resume tailoring stubs in place.
+- 🔜 **Milestone 6 — Production Polish**: Real-time SSE status updates, PDF exporter, live analytics charts.

@@ -1,4 +1,4 @@
-import { Job, PipelineRun, AnalyticsSummary, Company } from '../types';
+import { Job, PipelineRun, AnalyticsSummary, Company, MatchScore } from '../types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
 
@@ -29,6 +29,20 @@ export const api = {
     return fetcher<Job[]>(`/jobs${queryString}`);
   },
 
+  // Scoring
+  scoreJob: (jobId: string, forceRefresh = false) => {
+    const query = forceRefresh ? '?force_refresh=true' : '';
+    return fetcher<MatchScore>(`/jobs/${jobId}/score${query}`, { method: 'POST' });
+  },
+  getJobScore: (jobId: string) => fetcher<MatchScore>(`/jobs/${jobId}/score`),
+  getScoredJobs: (params?: { skip?: number; limit?: number }) => {
+    const query = new URLSearchParams();
+    if (params?.skip !== undefined) query.append('skip', params.skip.toString());
+    if (params?.limit !== undefined) query.append('limit', params.limit.toString());
+    const queryString = query.toString() ? `?${query.toString()}` : '';
+    return fetcher<MatchScore[]>(`/jobs/scored${queryString}`);
+  },
+
   // Companies
   getCompanies: () => fetcher<Company[]>('/companies'),
   getCompany: (id: string) => fetcher<Company>(`/companies/${id}`),
@@ -49,3 +63,4 @@ export const api = {
   // Analytics
   getAnalyticsSummary: () => fetcher<AnalyticsSummary>('/analytics/summary'),
 };
+

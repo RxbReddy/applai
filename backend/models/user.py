@@ -16,3 +16,5 @@ class User(Base, UUIDMixin, TimestampMixin):
     resumes = relationship("ResumeVersion", back_populates="user", cascade="all, delete-orphan")
     pipeline_runs = relationship("PipelineRun", back_populates="user", cascade="all, delete-orphan")
     settings = relationship("UserSettings", back_populates="user", uselist=False, cascade="all, delete-orphan")
+    scores = relationship("JobScore", back_populates="user", cascade="all, delete-orphan")
+
